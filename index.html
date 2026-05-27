@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJI 無人機 2026 · 香港旗艦對比</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<style>
+/* ── DESIGN TOKENS ── */
+:root{
+  --f-display:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"SF Mono",ui-monospace,"Cascadia Code","Fira Code",Menlo,monospace;
+  --blue:#2997ff;--gold:#d4a017;--ember:#e8531a;--violet:#7d55f0;--mint:#25c475;
+}
+[data-theme="dark"]{
+  --bg:#000;--bg2:#0a0a0a;--bg3:#111;
+  --surface:rgba(255,255,255,0.04);--surface2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.09);--border-acc:rgba(41,151,255,0.22);
+  --text1:#f5f5f7;--text2:#a1a1a6;--text3:#6e6e73;
+  --divider:rgba(255,255,255,0.06);
+  --glass-bg:rgba(20,20,22,0.85);--glass-border:rgba(255,255,255,0.08);
+  --sticky-bg:rgba(0,0,0,0.90);--hero-tint:rgba(41,151,255,0.07);
+  --card-shadow:0 20px 60px rgba(0,0,0,0.6);
+  --scrollthumb:rgba(255,255,255,0.12);
+}
+[data-theme="light"]{
+  --bg:#fff;--bg2:#f5f5f7;--bg3:#e8e8ed;
+  --surface:rgba(0,0,0,0.03);--surface2:rgba(0,0,0,0.055);
+  --border:rgba(0,0,0,0.08);--border-acc:rgba(0,102,204,0.2);
+  --text1:#1d1d1f;--text2:#6e6e73;--text3:#adadb0;
+  --divider:rgba(0,0,0,0.07);
+  --glass-bg:rgba(255,255,255,0.82);--glass-border:rgba(0,0,0,0.06);
+  --sticky-bg:rgba(255,255,255,0.90);--hero-tint:rgba(0,102,204,0.04);
+  --card-shadow:0 20px 60px rgba(0,0,0,0.10);
+  --scrollthumb:rgba(0,0,0,0.15);
+  --blue:#0066cc;--gold:#b8870f;--ember:#cc3d0d;--violet:#5e35d4;--mint:#1a9456;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--f-text);background:var(--bg);color:var(--text1);
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  transition:background .4s ease,color .4s ease;
+}
+a{text-decoration:none;color:inherit}
+img{display:block}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--scrollthumb);border-radius:3px}
+
+/* THEME TOGGLE */
+#theme-toggle{
+  position:fixed;top:18px;right:18px;z-index:9999;
+  display:flex;align-items:center;gap:7px;
+  padding:8px 16px;border-radius:980px;cursor:pointer;border:none;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  font-family:var(--f-text);font-size:13px;font-weight:500;
+  color:var(--text1);letter-spacing:-.01em;
+  transition:all .25s cubic-bezier(.25,1,.5,1);user-select:none;
+}
+#theme-toggle:hover{background:var(--surface2);transform:scale(1.02)}
+.t-icon{font-size:15px;transition:transform .4s ease}
+#theme-toggle:hover .t-icon{transform:rotate(22deg)}
+
+/* HERO */
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:80px 24px 60px;position:relative;overflow:hidden;
+  background:var(--bg);
+}
+.hero::before{
+  content:'';position:absolute;width:900px;height:560px;
+  top:-80px;left:50%;transform:translateX(-50%);
+  background:radial-gradient(ellipse,var(--hero-tint) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-family:var(--f-mono);font-size:11px;font-weight:400;
+  letter-spacing:.18em;color:var(--blue);text-transform:uppercase;
+  margin-bottom:20px;display:flex;align-items:center;gap:8px;opacity:0;
+}
+.eyebrow-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--blue);
+  animation:dot-pulse 2s ease-in-out infinite;
+}
+@keyframes dot-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+.hero-title{
+  font-family:var(--f-display);
+  font-size:clamp(48px,8.5vw,112px);font-weight:700;
+  line-height:1.01;letter-spacing:-.04em;
+  color:var(--text1);text-align:center;opacity:0;
+}
+.hero-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--blue) 0%,#a78bfa 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-family:var(--f-text);
+  font-size:clamp(16px,2.2vw,21px);font-weight:300;
+  letter-spacing:-.015em;color:var(--text2);
+  margin-top:18px;text-align:center;opacity:0;
+  line-height:1.4;
+}
+.hero-pills{
+  display:flex;flex-wrap:wrap;gap:7px;
+  justify-content:center;margin-top:26px;opacity:0;
+}
+.hero-pill{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;
+  padding:5px 13px;border-radius:980px;
+  background:var(--surface);border:1px solid var(--border);color:var(--text2);
+}
+.hero-cta{
+  display:flex;gap:12px;margin-top:34px;
+  flex-wrap:wrap;justify-content:center;opacity:0;
+}
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:13px 24px;border-radius:980px;
+  font-family:var(--f-text);font-size:15px;font-weight:500;
+  letter-spacing:-.01em;cursor:pointer;border:none;
+  transition:transform .3s cubic-bezier(.25,1,.5,1),box-shadow .3s ease,background .2s ease;
+  will-change:transform;transform:translate3d(0,0,0);
+}
+.btn:hover{transform:translate3d(0,-1px,0)}
+.btn:active{transform:translate3d(0,1px,0) scale(.98)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 2px 16px rgba(41,151,255,.28)}
+.btn-primary:hover{box-shadow:0 6px 28px rgba(41,151,255,.4)}
+.btn-ghost{background:var(--surface2);color:var(--text1);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--border-acc)}
+
+/* SECTION */
+.section{padding:72px 24px;max-width:1440px;margin:0 auto}
+.sec-eye{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;
+  color:var(--blue);text-transform:uppercase;margin-bottom:8px;
+}
+.sec-title{
+  font-family:var(--f-display);
+  font-size:clamp(30px,4.5vw,50px);font-weight:700;
+  letter-spacing:-.03em;color:var(--text1);line-height:1.05;
+}
+.sec-desc{font-size:15px;font-weight:300;color:var(--text2);margin-top:6px;letter-spacing:-.01em}
+
+/* BADGE */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:980px;
+  font-family:var(--f-mono);font-size:9.5px;font-weight:500;
+  letter-spacing:.07em;text-transform:uppercase;
+}
+.badge-blue  {background:rgba(41,151,255,.12);color:var(--blue);border:1px solid rgba(41,151,255,.22)}
+.badge-gold  {background:rgba(212,160,23,.1);color:var(--gold);border:1px solid rgba(212,160,23,.22)}
+.badge-ember {background:rgba(232,83,26,.12);color:var(--ember);border:1px solid rgba(232,83,26,.25)}
+.badge-violet{background:rgba(125,85,240,.1);color:var(--violet);border:1px solid rgba(125,85,240,.22)}
+.badge-mint  {background:rgba(37,196,117,.1);color:var(--mint);border:1px solid rgba(37,196,117,.2)}
+.badge-new{
+  background:linear-gradient(90deg,rgba(37,196,117,.12),rgba(41,151,255,.08));
+  color:var(--mint);border:1px solid rgba(37,196,117,.28);
+  animation:dot-pulse 2s infinite;
+}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:14px}
+.drone-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;overflow:hidden;position:relative;
+  cursor:default;will-change:transform;transform:translate3d(0,0,0);
+  transition:box-shadow .4s ease,border-color .3s ease;
+}
+.drone-card::before{
+  content:'';position:absolute;inset:0;border-radius:18px;
+  background:linear-gradient(155deg,rgba(255,255,255,.04) 0%,transparent 55%);
+  pointer-events:none;z-index:1;
+}
+.drone-card:hover{box-shadow:var(--card-shadow)}
+.card-topbar{height:2px;width:100%}
+.card-hdr{display:flex;justify-content:space-between;align-items:flex-start;padding:13px 15px 2px;gap:4px;flex-wrap:wrap}
+.card-img-zone{
+  height:148px;display:flex;align-items:center;
+  justify-content:center;padding:10px 18px;
+  position:relative;overflow:hidden;
+}
+.card-img-zone img{
+  max-height:124px;max-width:100%;object-fit:contain;
+  will-change:transform;transform:translate3d(0,0,0);
+  transition:transform .55s cubic-bezier(.25,1,.5,1),filter .4s ease;
+}
+.drone-card:hover .card-img-zone img{transform:translate3d(0,-6px,0) scale(1.04)}
+.card-img-glow{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:75%;height:28px;border-radius:50%;filter:blur(14px);
+  opacity:0;transition:opacity .4s ease;
+}
+.drone-card:hover .card-img-glow{opacity:.42}
+.card-body{padding:0 15px 16px}
+.card-name{
+  font-family:var(--f-display);font-size:21px;font-weight:700;
+  letter-spacing:-.025em;color:var(--text1);line-height:1.1;
+}
+.card-tag{font-size:12px;font-weight:300;color:var(--text3);margin-top:3px;letter-spacing:-.005em}
+.card-price{
+  font-family:var(--f-display);font-size:19px;font-weight:600;
+  letter-spacing:-.02em;margin-top:11px;
+}
+.card-price-note{font-size:11px;color:var(--text3);margin-top:1px}
+.score-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:13px}
+.score-item{display:flex;flex-direction:column;align-items:center;gap:3px}
+.srw{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.srw svg{transform:rotate(-90deg)}
+.sr-bg{fill:none;stroke:var(--border);stroke-width:2.5}
+.sr-fill{fill:none;stroke-linecap:round;stroke-width:2.5}
+.sr-label{
+  position:absolute;font-family:var(--f-mono);
+  font-size:9px;font-weight:500;color:var(--text1);
+}
+.score-dim{font-family:var(--f-mono);font-size:8px;color:var(--text3);letter-spacing:.06em;text-transform:uppercase}
+.card-specs{
+  margin-top:13px;display:flex;flex-direction:column;gap:6px;
+  padding-top:13px;border-top:1px solid var(--divider);
+}
+.sm-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.sm-key{font-size:11.5px;color:var(--text3);letter-spacing:-.005em;flex-shrink:0}
+.sm-val{font-size:11.5px;font-weight:500;color:var(--text2);text-align:right;letter-spacing:-.01em}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+
+/* STICKY HEADER */
+#sticky-header{
+  position:sticky;top:0;z-index:200;
+  background:var(--sticky-bg);
+  backdrop-filter:saturate(200%) blur(28px);
+  -webkit-backdrop-filter:saturate(200%) blur(28px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s ease,background .4s ease;
+}
+#sticky-header.elevated{box-shadow:0 1px 28px rgba(0,0,0,.22)}
+.sticky-inner{max-width:1440px;margin:0 auto;padding:0 24px}
+.sticky-grid{display:grid;align-items:center}
+.sticky-lbl{
+  padding:10px 0;font-family:var(--f-mono);font-size:10px;
+  letter-spacing:.14em;color:var(--text3);text-transform:uppercase;
+}
+.sticky-col{
+  display:flex;flex-direction:column;align-items:center;
+  gap:3px;padding:8px 4px;border-left:1px solid var(--divider);
+  transition:background .2s ease;cursor:default;
+}
+.sticky-col:hover{background:var(--surface)}
+.sticky-img{height:36px;object-fit:contain;transition:transform .35s cubic-bezier(.25,1,.5,1);will-change:transform}
+.sticky-col:hover .sticky-img{transform:translateY(-3px) scale(1.06)}
+.sticky-name{font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:-.01em;text-align:center;white-space:nowrap}
+.sticky-price{font-family:var(--f-mono);font-size:9px;color:var(--text3);text-align:center}
+
+/* TAB BAR */
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.tab-btn{
+  padding:7px 17px;border-radius:980px;
+  font-family:var(--f-text);font-size:13px;font-weight:500;
+  letter-spacing:-.01em;cursor:pointer;
+  border:1px solid var(--border);background:transparent;color:var(--text2);
+  transition:all .25s cubic-bezier(.25,1,.5,1);
+}
+.tab-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.tab-btn:hover:not(.active){background:var(--surface2);color:var(--text1)}
+
+/* SPEC TABLE */
+.table-shell{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;overflow-x:auto;
+}
+.spec-table{width:100%;border-collapse:collapse;min-width:820px}
+.spec-table thead th{padding:0;border:none;font-weight:normal}
+.th-label{
+  padding:16px 20px;font-family:var(--f-mono);font-size:10px;
+  letter-spacing:.14em;color:var(--text3);text-transform:uppercase;
+  border-bottom:1px solid var(--divider);text-align:left;
+  background:var(--bg2);width:175px;
+}
+.th-drone{
+  padding:14px 8px;border-bottom:1px solid var(--divider);
+  border-left:1px solid var(--divider);background:var(--bg2);
+  text-align:center;vertical-align:middle;
+}
+.th-drone-in{display:flex;flex-direction:column;align-items:center;gap:5px}
+.th-img{height:32px;object-fit:contain}
+.th-name{font-family:var(--f-display);font-size:12px;font-weight:700;letter-spacing:-.01em}
+.sg-row td{
+  background:var(--bg3)!important;padding:9px 20px;
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--blue);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--divider);
+}
+.sb-row:hover td{background:var(--surface2)}
+.td-lbl{
+  padding:12px 20px;font-size:13px;font-weight:400;
+  color:var(--text2);letter-spacing:-.01em;
+  border-bottom:1px solid var(--divider);white-space:nowrap;
+}
+.td-val{
+  padding:12px 9px;font-size:13px;font-weight:400;
+  text-align:center;border-bottom:1px solid var(--divider);
+  border-left:1px solid var(--divider);vertical-align:middle;
+  color:var(--text1);transition:background .15s ease;letter-spacing:-.01em;
+}
+.v-best{color:var(--blue)!important;font-weight:600}
+.v-good{color:var(--gold)!important;font-weight:500}
+.v-check{color:var(--mint)!important}
+.v-cross{color:var(--border)!important}
+.v-flagship{color:var(--ember)!important;font-weight:600}
+
+/* COMPARE BG */
+.compare-bg{background:var(--bg2);transition:background .4s ease}
+
+/* FOOTER */
+.footer-wrap{
+  padding:38px 24px;border-top:1px solid var(--divider);
+  display:flex;flex-wrap:wrap;justify-content:space-between;
+  align-items:center;gap:16px;max-width:1440px;margin:0 auto;
+}
+.footer-brand{font-family:var(--f-display);font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--text1)}
+.footer-note{font-size:12px;color:var(--text3);margin-top:4px;line-height:1.5}
+.footer-links{display:flex;gap:8px;flex-wrap:wrap}
+.footer-link{
+  font-size:13px;font-weight:500;color:var(--blue);
+  padding:7px 15px;border-radius:980px;
+  border:1px solid var(--border-acc);
+  transition:all .2s ease;
+}
+.footer-link:hover{background:var(--surface2)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translate3d(0,28px,0)}
+</style>
+</head>
+<body>
+
+<button id="theme-toggle" aria-label="切換主題">
+  <span class="t-icon" id="t-icon">☀️</span>
+  <span id="t-label">Light Mode</span>
+</button>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow" id="h-eye"><span class="eyebrow-dot"></span>Hong Kong · 2026 旗艦陣容</p>
+  <h1 class="hero-title" id="h-title">DJI 無人機<br><em>六強旗艦</em><br>完整對比</h1>
+  <p class="hero-sub" id="h-sub">六款最新機型 · 香港零售定價 · 逐項規格拆解</p>
+  <div class="hero-pills" id="h-pills">
+    <span class="hero-pill">MAVIC 4 PRO</span><span class="hero-pill">AIR 3S</span>
+    <span class="hero-pill">MINI 5 PRO</span><span class="hero-pill">LITO X1</span>
+    <span class="hero-pill">AVATA 360</span><span class="hero-pill">NEO 2</span>
+  </div>
+  <div class="hero-cta" id="h-cta">
+    <a href="#cards" class="btn btn-primary">查看全部機型 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+    <a href="#compare" class="btn btn-ghost">規格對比表</a>
+  </div>
+</section>
+
+<!-- CARDS -->
+<div style="background:var(--bg);transition:background .4s ease;padding-bottom:72px">
+  <div class="section" id="cards">
+    <p class="sec-eye reveal">06 Models</p>
+    <h2 class="sec-title reveal">全系列機型</h2>
+    <p class="sec-desc reveal" style="margin-bottom:36px">港幣起步價 · 香港授權零售</p>
+    <div class="cards-grid" id="cards-grid"></div>
+  </div>
+</div>
+
+<!-- COMPARE -->
+<div class="compare-bg" id="compare">
+  <div id="sticky-header">
+    <div class="sticky-inner">
+      <div class="sticky-grid" id="sticky-grid">
+        <div class="sticky-lbl">規格</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <p class="sec-eye reveal">Full Spec Comparison</p>
+    <h2 class="sec-title reveal">詳細規格對比</h2>
+    <p class="sec-desc reveal" style="margin-bottom:28px">價格為香港授權零售商起步價，僅供參考</p>
+    <div class="tab-bar reveal" id="tab-bar">
+      <button class="tab-btn active" data-tab="all">全部</button>
+      <button class="tab-btn" data-tab="image">📷 影像</button>
+      <button class="tab-btn" data-tab="flight">✈️ 飛行</button>
+      <button class="tab-btn" data-tab="safety">🛡️ 安全避障</button>
+      <button class="tab-btn" data-tab="smart">🤖 智能功能</button>
+    </div>
+    <div class="table-shell reveal">
+      <table class="spec-table" id="spec-table">
+        <thead><tr id="t-head"><th class="th-label">規格</th></tr></thead>
+        <tbody id="t-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:var(--bg);transition:background .4s ease">
+  <div class="footer-wrap">
+    <div>
+      <div class="footer-brand">DJI HK · 2026</div>
+      <div class="footer-note">資料來源：DJI 官方網站 · Fortress HK · 各大科技評測媒體<br>價格以港幣計算，實際售價以官方公佈為準</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.dji.com/hk" target="_blank" class="footer-link">dji.com/hk ↗</a>
+      <a href="https://www.fortress.com.hk" target="_blank" class="footer-link">Fortress HK ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger,Flip);
+
+const DRONES=[
+  {id:'mavic4pro',name:'Mavic 4 Pro',short:'M4 Pro',tagline:'三鏡頭旗艦 · Hasselblad 聯名',price:'HK$15,299',priceNote:'基本版起',tier:'旗艦',tierBadge:'badge-ember',flagship:true,accent:'#e8531a',
+   scores:{img:100,flight:96,safety:99,smart:92},
+   specs:{weight:'956g',sub250:false,sensor:'4/3" CMOS Hasselblad',lenses:3,maxVideo:'6K/60fps HDR',maxBitrate:'200 Mbps',maxPhoto:'100 MP',dlogM:true,vertShoot:true,slowMo:'4K/120fps',obstacle:'全向（含夜間 0.1 Lux）',lidar:false,tx:'O4+',txRange:'30 km',latency:'&lt; 200 ms',flightTime:'51 分鐘',maxSpeed:'90 km/h',wind:'12 m/s',activeTrack:'6.0',aiFollow:true,voiceCtrl:false,palmTakeoff:false,gestureCtrl:false,storage:'無',modes:'MasterShots · Cruise · Spotlight'}},
+  {id:'air3s',name:'Air 3S',short:'Air 3S',tagline:'旅行雙鏡頭 · 1 吋大底',price:'HK$7,639',priceNote:'基本版起',tier:'進階',tierBadge:'badge-gold',accent:'#d4a017',
+   scores:{img:88,flight:87,safety:90,smart:84},
+   specs:{weight:'316g',sub250:false,sensor:'1" CMOS',lenses:2,maxVideo:'4K/60fps HDR',maxBitrate:'150 Mbps',maxPhoto:'50 MP',dlogM:true,vertShoot:true,slowMo:'4K/120fps',obstacle:'全向 6 向',lidar:false,tx:'O4',txRange:'20 km',latency:'&lt; 200 ms',flightTime:'45 分鐘',maxSpeed:'75 km/h',wind:'12 m/s',activeTrack:'6.0',aiFollow:true,voiceCtrl:false,palmTakeoff:false,gestureCtrl:false,storage:'無',modes:'MasterShots · Spotlight · Waypoints'}},
+  {id:'mini5pro',name:'Mini 5 Pro',short:'Mini 5P',tagline:'249g 以下 · 1 吋感光元件',price:'HK$5,299',priceNote:'基本版起',tier:'輕巧 Pro',tierBadge:'badge-blue',accent:'#2997ff',
+   scores:{img:82,flight:80,safety:86,smart:80},
+   specs:{weight:'&lt; 249g',sub250:true,sensor:'1" CMOS',lenses:1,maxVideo:'4K/60fps HDR',maxBitrate:'150 Mbps',maxPhoto:'50 MP',dlogM:true,vertShoot:true,slowMo:'4K/100fps',obstacle:'全向（含夜間）',lidar:false,tx:'O4',txRange:'20 km',latency:'&lt; 200 ms',flightTime:'42 分鐘',maxSpeed:'72 km/h',wind:'10.7 m/s',activeTrack:'6.0',aiFollow:true,voiceCtrl:false,palmTakeoff:false,gestureCtrl:false,storage:'無',modes:'QuickShots · Spotlight · POI 3.0'}},
+  {id:'litoX1',name:'Lito X1',short:'Lito X1',tagline:'全新系列 · LiDAR 精準追蹤',price:'HK$2,829',priceNote:'基本版起',tier:'新品',tierBadge:'badge-new',isNew:true,accent:'#25c475',
+   scores:{img:70,flight:74,safety:80,smart:76},
+   specs:{weight:'249g',sub250:true,sensor:'1/1.3" CMOS',lenses:1,maxVideo:'4K/60fps',maxBitrate:'100 Mbps',maxPhoto:'48 MP',dlogM:false,vertShoot:true,slowMo:'1080p/120fps',obstacle:'全向 + 前向 LiDAR',lidar:true,tx:'O3',txRange:'12 km',latency:'&lt; 250 ms',flightTime:'36 分鐘',maxSpeed:'60 km/h',wind:'10 m/s',activeTrack:'5.0',aiFollow:true,voiceCtrl:false,palmTakeoff:true,gestureCtrl:false,storage:'42 GB',modes:'QuickShots · SelfieShot · FocusTrack'}},
+  {id:'avata360',name:'Avata 360',short:'Avata 360',tagline:'8K 360° FPV · 雙 1/1.1" 感光',price:'HK$4,989',priceNote:'基本版起',tier:'360° FPV',tierBadge:'badge-violet',accent:'#7d55f0',
+   scores:{img:90,flight:72,safety:85,smart:80},
+   specs:{weight:'455g',sub250:false,sensor:'雙 1/1.1" CMOS',lenses:2,maxVideo:'8K 360°/60fps HDR',maxBitrate:'180 Mbps',maxPhoto:'120 MP (360°)',dlogM:true,vertShoot:false,slowMo:'4K/60fps（單鏡）',obstacle:'全向 + 前向 LiDAR',lidar:true,tx:'O4+',txRange:'20 km',latency:'&lt; 100 ms (FPV)',flightTime:'23 分鐘',maxSpeed:'75 km/h',wind:'—',activeTrack:'智能跟隨',aiFollow:true,voiceCtrl:false,palmTakeoff:false,gestureCtrl:false,storage:'42 GB',modes:'Head Tracking · Auto Follow · Spotlight'}},
+  {id:'neo2',name:'Neo 2',short:'Neo 2',tagline:'160g 超輕 · 掌上起降首選',price:'HK$1,669',priceNote:'基本版起',tier:'入門',tierBadge:'badge-mint',accent:'#25c475',
+   scores:{img:58,flight:63,safety:78,smart:72},
+   specs:{weight:'160g',sub250:true,sensor:'1/2" CMOS',lenses:1,maxVideo:'4K/60fps',maxBitrate:'60 Mbps',maxPhoto:'12 MP',dlogM:false,vertShoot:true,slowMo:'4K/100fps',obstacle:'全向 6 向',lidar:false,tx:'O3',txRange:'10 km',latency:'&lt; 250 ms',flightTime:'19 分鐘',maxSpeed:'57 km/h',wind:'10 m/s',activeTrack:'6.0',aiFollow:true,voiceCtrl:false,palmTakeoff:true,gestureCtrl:true,storage:'49 GB',modes:'SelfieShot · FocusTrack · Hyperlapse'}},
+];
+
+const SDIMS=[
+  {key:'img',label:'影像',color:'#2997ff'},
+  {key:'flight',label:'飛行',color:'#d4a017'},
+  {key:'safety',label:'安全',color:'#25c475'},
+  {key:'smart',label:'智能',color:'#7d55f0'},
+];
+
+function svgFb(d){
+  const c=encodeURIComponent(d.accent),n=encodeURIComponent(d.name);
+  return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 170' fill='none'><rect width='280' height='170' fill='%23111'/><g opacity='.8'><rect x='108' y='72' width='64' height='28' rx='6' fill='%231c1c1e' stroke='${c}' stroke-width='1.2'/><line x1='108' y1='78' x2='50' y2='46' stroke='%23333' stroke-width='4' stroke-linecap='round'/><line x1='172' y1='78' x2='230' y2='46' stroke='%23333' stroke-width='4' stroke-linecap='round'/><line x1='108' y1='94' x2='50' y2='126' stroke='%23333' stroke-width='4' stroke-linecap='round'/><line x1='172' y1='94' x2='230' y2='126' stroke='%23333' stroke-width='4' stroke-linecap='round'/><ellipse cx='50' cy='42' rx='24' ry='5' stroke='${c}' stroke-width='1.2' opacity='.7'/><ellipse cx='230' cy='42' rx='24' ry='5' stroke='${c}' stroke-width='1.2' opacity='.7'/><ellipse cx='50' cy='130' rx='24' ry='5' stroke='${c}' stroke-width='1.2' opacity='.7'/><ellipse cx='230' cy='130' rx='24' ry='5' stroke='${c}' stroke-width='1.2' opacity='.7'/><circle cx='140' cy='86' r='8' fill='${c}' opacity='.35'/><circle cx='140' cy='86' r='4' fill='${c}' opacity='.75'/></g><text x='140' y='158' text-anchor='middle' font-family='monospace' font-size='10' fill='%23666'>${n}</text></svg>`;
+}
+
+const CDN_IMGS={
+  mavic4pro:'https://dji-official-fe.djicdn.com/assets/uploads/8fdc7dd4e5e847a0b8419bbddcb3e5be.png',
+  air3s:'https://dji-official-fe.djicdn.com/assets/uploads/products/air-3s/air-3s-hero.png',
+  mini5pro:'https://dji-official-fe.djicdn.com/assets/uploads/products/mini-5-pro/mini-5-pro-hero.png',
+  litoX1:'https://dji-official-fe.djicdn.com/assets/uploads/products/lito-x1/lito-x1-hero.png',
+  avata360:'https://dji-official-fe.djicdn.com/assets/uploads/products/avata-360/avata-360-hero.png',
+  neo2:'https://dji-official-fe.djicdn.com/assets/uploads/products/neo-2/neo-2-hero.png',
+};
+const FB_IMGS={
+  mavic4pro:'https://www1.djicdn.com/cms_uploads/2025/05/13/c5601cf9f4ae8d29f03df8aec4c234f6@1280w_800h_1x.png',
+  air3s:'https://www1.djicdn.com/cms_uploads/2024/11/27/e1d5a9fd3059ac4d5ed64d9bc95d0fd6@1280w_800h_1x.png',
+  mini5pro:'https://store.dji.com/media/catalog/product/m/i/mini5pro_hover.png',
+  litoX1:'https://store.dji.com/media/catalog/product/l/i/litox1_hover.png',
+  avata360:'https://store.dji.com/media/catalog/product/a/v/avata360_hover.png',
+  neo2:'https://store.dji.com/media/catalog/product/n/e/neo2_hover.png',
+};
+
+function makeImg(d,cls,style){
+  const fb=svgFb(d);
+  return `<img src="${CDN_IMGS[d.id]}" alt="${d.name}" class="${cls||''}" style="${style||''}" onerror="this.onerror=null;this.src='${FB_IMGS[d.id]}';this.addEventListener('error',function(){this.src='${fb}';},{once:true})">`;
+}
+
+/* BUILD CARDS */
+function buildCards(){
+  const grid=document.getElementById('cards-grid');
+  DRONES.forEach(d=>{
+    const el=document.createElement('div');
+    el.className='drone-card reveal';
+    el.dataset.id=d.id;
+    el.style.borderColor=d.accent+'28';
+    const circ=2*Math.PI*16;
+    const rings=SDIMS.map(dim=>{
+      const off=(circ*(1-d.scores[dim.key]/100)).toFixed(2);
+      return `<div class="score-item">
+        <div class="srw" style="width:38px;height:38px">
+          <svg width="38" height="38" viewBox="0 0 38 38">
+            <circle class="sr-bg" cx="19" cy="19" r="16"/>
+            <circle class="sr-fill ring-${d.id}-${dim.key}" cx="19" cy="19" r="16"
+              stroke="${dim.color}" stroke-dasharray="${circ.toFixed(2)}"
+              stroke-dashoffset="${circ.toFixed(2)}" data-t="${off}"/>
+          </svg>
+          <span class="sr-label" style="color:${dim.color}">${d.scores[dim.key]}</span>
+        </div>
+        <span class="score-dim">${dim.label}</span>
+      </div>`;
+    }).join('');
+    const ks=[['感光元件',d.specs.sensor],['最高影片',d.specs.maxVideo],['飛行時間',d.specs.flightTime],['圖傳系統',d.specs.tx]]
+      .map(([k,v])=>`<div class="sm-row"><span class="sm-key">${k}</span><span class="sm-val">${v}</span></div>`).join('');
+    const tags=[
+      d.specs.sub250&&`<span class="badge badge-mint">249g 免登記</span>`,
+      d.specs.dlogM&&`<span class="badge badge-gold">D-Log M</span>`,
+      d.specs.lidar&&`<span class="badge badge-violet">LiDAR</span>`,
+      d.specs.storage!=='無'&&`<span class="badge badge-blue">${d.specs.storage} 內置</span>`,
+      d.specs.gestureCtrl&&`<span class="badge badge-mint">手勢控制</span>`,
+    ].filter(Boolean).join('');
+    el.innerHTML=`
+      <div class="card-topbar" style="background:linear-gradient(90deg,transparent,${d.accent},transparent)"></div>
+      <div class="card-hdr">
+        <span class="badge ${d.tierBadge}">${d.tier}</span>
+        ${d.flagship?'<span class="badge badge-ember">🏆 旗艦</span>':''}
+        ${d.isNew?'<span class="badge badge-new">New 2026</span>':''}
+      </div>
+      <div class="card-img-zone">
+        ${makeImg(d,'','max-height:124px;max-width:90%;object-fit:contain;')}
+        <div class="card-img-glow" style="background:${d.accent}"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${d.name}</div>
+        <div class="card-tag">${d.tagline}</div>
+        <div class="card-price" style="color:${d.accent}">${d.price}</div>
+        <div class="card-price-note">${d.priceNote}</div>
+        <div class="score-row">${rings}</div>
+        <div class="card-specs">${ks}</div>
+        <div class="card-tags">${tags}</div>
+      </div>`;
+    grid.appendChild(el);
+  });
+}
+
+/* STICKY */
+function buildSticky(){
+  const g=document.getElementById('sticky-grid');
+  g.style.gridTemplateColumns=`155px repeat(${DRONES.length},1fr)`;
+  DRONES.forEach(d=>{
+    const c=document.createElement('div');
+    c.className='sticky-col';
+    c.innerHTML=`${makeImg(d,'sticky-img','height:34px;max-width:68px;object-fit:contain;')}
+      <div class="sticky-name" style="color:${d.accent}">${d.name}</div>
+      <div class="sticky-price">${d.price}</div>`;
+    g.appendChild(c);
+  });
+}
+
+/* TABLE */
+const ROWS=[
+  {group:'💰 價格與重量'},
+  {key:'price',  label:'香港起步價',    fmt:d=>d.price,              cat:'all'},
+  {key:'weight', label:'重量',          fmt:d=>d.specs.weight,        cat:'all'},
+  {key:'sub250', label:'249g 免登記',   fmt:d=>d.specs.sub250?'✓':'✗',cat:'all',bool:true},
+  {group:'📷 影像規格'},
+  {key:'sensor', label:'感光元件',      fmt:d=>d.specs.sensor,        cat:'image'},
+  {key:'lenses', label:'鏡頭數量',      fmt:d=>d.specs.lenses+'個',   cat:'image',best:['3個','2個']},
+  {key:'mvideo', label:'最高影片規格',  fmt:d=>d.specs.maxVideo,      cat:'image',best:['8K 360°/60fps HDR','6K/60fps HDR']},
+  {key:'bitrate',label:'最高碼率',      fmt:d=>d.specs.maxBitrate,    cat:'image',best:['200 Mbps','180 Mbps']},
+  {key:'photo',  label:'最高照片解析度',fmt:d=>d.specs.maxPhoto,      cat:'image',best:['120 MP (360°)','100 MP']},
+  {key:'dlogm',  label:'D-Log M 色彩模式',fmt:d=>d.specs.dlogM?'✓':'✗',cat:'image',bool:true},
+  {key:'vert',   label:'原生直拍 9:16', fmt:d=>d.specs.vertShoot?'✓':'✗',cat:'image',bool:true},
+  {key:'slowmo', label:'慢動作規格',    fmt:d=>d.specs.slowMo,        cat:'image'},
+  {group:'✈️ 飛行性能'},
+  {key:'time',   label:'最長飛行時間',  fmt:d=>d.specs.flightTime,    cat:'flight',best:['51 分鐘','45 分鐘']},
+  {key:'speed',  label:'最高速度',      fmt:d=>d.specs.maxSpeed,      cat:'flight',best:['90 km/h','75 km/h']},
+  {key:'wind',   label:'最大抗風',      fmt:d=>d.specs.wind,          cat:'flight'},
+  {key:'tx',     label:'圖傳系統',      fmt:d=>d.specs.tx,            cat:'flight',best:['O4+']},
+  {key:'range',  label:'最遠傳輸距離',  fmt:d=>d.specs.txRange,       cat:'flight',best:['30 km']},
+  {key:'lat',    label:'圖傳延遲',      fmt:d=>d.specs.latency,       cat:'flight'},
+  {group:'🛡️ 安全 & 避障'},
+  {key:'obs',    label:'避障系統',      fmt:d=>d.specs.obstacle,      cat:'safety'},
+  {key:'lidar',  label:'LiDAR 激光雷達',fmt:d=>d.specs.lidar?'✓':'✗', cat:'safety',bool:true},
+  {group:'🤖 智能功能'},
+  {key:'at',     label:'ActiveTrack 版本',fmt:d=>d.specs.activeTrack, cat:'smart',best:['6.0']},
+  {key:'aif',    label:'AI 全向跟隨',   fmt:d=>d.specs.aiFollow?'✓':'✗',cat:'smart',bool:true},
+  {key:'voice',  label:'語音操控',      fmt:d=>d.specs.voiceCtrl?'✓':'✗',cat:'smart',bool:true},
+  {key:'palm',   label:'掌上起降',      fmt:d=>d.specs.palmTakeoff?'✓':'✗',cat:'smart',bool:true},
+  {key:'gest',   label:'手勢控制',      fmt:d=>d.specs.gestureCtrl?'✓':'✗',cat:'smart',bool:true},
+  {key:'stor',   label:'內置儲存',      fmt:d=>d.specs.storage,       cat:'smart',best:['49 GB','42 GB']},
+  {key:'modes',  label:'智能拍攝模式',  fmt:d=>d.specs.modes,         cat:'smart'},
+];
+
+function cellCls(r,val,d){
+  if(r.bool) return val==='✓'?'td-val v-check':'td-val v-cross';
+  if(r.key==='price'&&d.flagship) return 'td-val v-flagship';
+  if(r.best){
+    if(r.best[0]===val) return 'td-val v-best';
+    if(r.best[1]===val) return 'td-val v-good';
+  }
+  return 'td-val';
+}
+
+function buildTable(tab){
+  const head=document.getElementById('t-head');
+  while(head.children.length>1) head.removeChild(head.lastChild);
+  DRONES.forEach(d=>{
+    const th=document.createElement('th');
+    th.className='th-drone';
+    th.style.borderTop=`2px solid ${d.accent}55`;
+    th.innerHTML=`<div class="th-drone-in">${makeImg(d,'th-img','height:30px;max-width:60px;object-fit:contain;')}<span class="th-name" style="color:${d.accent}">${d.name}</span></div>`;
+    head.appendChild(th);
+  });
+  const tbody=document.getElementById('t-body');
+  const state=Flip.getState(tbody.children);
+  tbody.innerHTML='';
+  ROWS.filter(r=>r.group||tab==='all'||r.cat===tab).forEach(r=>{
+    if(r.group){
+      const tr=document.createElement('tr');
+      const td=document.createElement('td');
+      td.colSpan=DRONES.length+1;td.textContent=r.group;
+      tr.appendChild(td);tr.className='sg-row';tbody.appendChild(tr);return;
+    }
+    const tr=document.createElement('tr');tr.className='sb-row';
+    const tl=document.createElement('td');tl.className='td-lbl';tl.textContent=r.label;tr.appendChild(tl);
+    DRONES.forEach(d=>{
+      const val=r.fmt(d);const td=document.createElement('td');
+      td.className=cellCls(r,val,d);
+      if(val==='✓') td.innerHTML='<span style="font-size:15px">✓</span>';
+      else if(val==='✗') td.innerHTML='<span style="font-size:15px;opacity:.22">✗</span>';
+      else td.innerHTML=val;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  Flip.from(state,{duration:.36,ease:'power2.out',stagger:.012,absolute:true});
+}
+
+buildCards();buildSticky();buildTable('all');
+
+/* TABS */
+document.getElementById('tab-bar').addEventListener('click',e=>{
+  const btn=e.target.closest('.tab-btn');if(!btn)return;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');buildTable(btn.dataset.tab);
+  gsap.from('#t-body tr',{opacity:0,y:10,stagger:.022,duration:.36,ease:'power2.out',clearProps:'all'});
+});
+
+/* THEME */
+const root=document.documentElement;
+let isDark=true;
+document.getElementById('theme-toggle').addEventListener('click',function(){
+  isDark=!isDark;
+  root.setAttribute('data-theme',isDark?'dark':'light');
+  document.getElementById('t-icon').textContent=isDark?'☀️':'🌙';
+  document.getElementById('t-label').textContent=isDark?'Light Mode':'Dark Mode';
+  gsap.fromTo(this,{scale:.92},{scale:1,duration:.4,ease:'elastic.out(1,.5)'});
+});
+
+/* SCROLL */
+window.addEventListener('scroll',()=>{
+  document.getElementById('sticky-header').classList.toggle('elevated',window.scrollY>60);
+},{passive:true});
+
+/* HERO ANIM */
+const ht=gsap.timeline({delay:.06});
+ht.to('#h-eye',{opacity:1,y:0,duration:.7,ease:'power3.out'})
+  .fromTo('#h-title',{opacity:0,y:48},{opacity:1,y:0,duration:.9,ease:'power3.out',clearProps:'transform'},'<.12')
+  .fromTo('#h-sub',{opacity:0,y:22},{opacity:1,y:0,duration:.7,ease:'power3.out'},'<.15')
+  .fromTo('#h-pills',{opacity:0,y:16},{opacity:1,y:0,duration:.6,ease:'power2.out'},'<.14')
+  .fromTo('#h-cta',{opacity:0,y:14},{opacity:1,y:0,duration:.55,ease:'power2.out'},'<.12');
+
+/* SCROLL REVEAL */
+ScrollTrigger.batch('.reveal',{
+  onEnter:b=>gsap.to(b,{opacity:1,y:0,stagger:.07,duration:.72,ease:'power3.out',clearProps:'transform'}),
+  start:'top 88%',once:true,
+});
+
+/* CARDS */
+ScrollTrigger.create({trigger:'#cards-grid',start:'top 86%',once:true,
+  onEnter:()=>gsap.from('.drone-card',{opacity:0,y:48,scale:.95,stagger:.065,duration:.78,ease:'power3.out',clearProps:'transform,opacity,scale'})});
+
+/* RINGS */
+ScrollTrigger.create({trigger:'#cards-grid',start:'top 68%',once:true,
+  onEnter:()=>document.querySelectorAll('.sr-fill').forEach(el=>{
+    gsap.to(el,{strokeDashoffset:parseFloat(el.dataset.t),duration:1.3,delay:Math.random()*.22,ease:'power3.out'});
+  })});
+
+/* TABLE */
+ScrollTrigger.create({trigger:'#spec-table',start:'top 82%',once:true,
+  onEnter:()=>gsap.from('#t-body tr',{opacity:0,x:-14,stagger:.022,duration:.48,ease:'power2.out',clearProps:'all'})});
+
+/* SPRING HOVER */
+document.querySelectorAll('.drone-card').forEach(c=>{
+  c.addEventListener('mouseenter',()=>gsap.to(c,{y:-5,duration:.38,ease:'cubic-bezier(.25,1,.5,1)'}));
+  c.addEventListener('mouseleave',()=>gsap.to(c,{y:0,duration:.52,ease:'elastic.out(1,.55)'}));
+});
+document.querySelectorAll('.btn,.tab-btn').forEach(b=>{
+  b.addEventListener('mousedown',()=>gsap.to(b,{scale:.95,duration:.1,ease:'power2.in'}));
+  ['mouseup','mouseleave'].forEach(ev=>b.addEventListener(ev,()=>gsap.to(b,{scale:1,duration:.38,ease:'elastic.out(1,.4)'})));
+});
+</script>
+</body>
+</html>
